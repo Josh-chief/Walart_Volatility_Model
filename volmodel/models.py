@@ -60,19 +60,14 @@ def multistart_gap(y: pd.Series, spec: str, res, seed: int = 0, n: int = 5) -> f
     rng = np.random.default_rng(seed)
     best = -np.inf
     for _ in range(n):
-        sv = res.params.values.copy()
-        names = list(res.params.index)
-        for i, k in enumerate(names):
-            if k == "omega":
-                sv[i] = np.var(y) * rng.uniform(0.01, 0.2)
-            elif k == "alpha[1]":
-                sv[i] = rng.uniform(0.02, 0.2)
-            elif k == "gamma[1]":
-                sv[i] = rng.uniform(0.0, 0.1)
-            elif k == "beta[1]":
-                sv[i] = rng.uniform(0.5, 0.9)
-            elif k == "nu":
-                sv[i] = rng.uniform(4, 12)
+        draw = {"omega": np.var(y) * rng.uniform(0.01, 0.2),
+                "alpha[1]": rng.uniform(0.02, 0.2),
+                "gamma[1]": rng.uniform(0.0, 0.1),
+                "nu": rng.uniform(4, 12)}
+        # keep the start inside the stationarity region alpha + beta + gamma/2 < 1
+        room = 0.98 - draw["alpha[1]"] - 0.5 * draw["gamma[1]"]
+        draw["beta[1]"] = rng.uniform(0.3 * room, room)
+        sv = np.array([draw.get(k, v) for k, v in res.params.items()])
         try:
             best = max(best, fit(y, spec, starting_values=sv).loglikelihood)
         except EstimationError:

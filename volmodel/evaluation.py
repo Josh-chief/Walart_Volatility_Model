@@ -30,6 +30,8 @@ def diebold_mariano(loss_bench: np.ndarray, loss_model: np.ndarray, h: int = 1) 
     lrv = dc @ dc / T
     for k in range(1, lag + 1):
         lrv += 2 * (1 - k / (lag + 1)) * (dc[k:] @ dc[:-k]) / T
+    if lrv <= 0:  # identical or constant loss differences: test undefined
+        return {"stat": float("nan"), "p": float("nan")}
     dm = d.mean() / np.sqrt(lrv / T)
     hln = np.sqrt((T + 1 - 2 * h + h * (h - 1) / T) / T)
     stat = dm * hln

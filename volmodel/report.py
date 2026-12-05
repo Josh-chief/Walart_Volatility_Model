@@ -195,10 +195,10 @@ def fig_acf(r: Results, outdir: Path, nlags: int = 35) -> None:
     x2 = b["x"] ** 2
     z = r.hourly_fits["Deseasonalised, GJR-t"].std_resid
     panels = [
-        ("(a) Close-to-close $r_t^2$ (original series)", b["raw"] ** 2),
-        ("(b) Deseasonalised intraday $x_t^2$\n(winsorised at 99th percentile)",
+        ("(a) Close-to-close $r_t^2$\n(original series)", b["raw"] ** 2),
+        ("(b) Deseasonalised intraday $x_t^2$\n(winsorised at 99th pct.)",
          x2.clip(upper=x2.quantile(0.99))),
-        ("(c) GJR-t standardised residuals $z_t^2$", z ** 2),
+        ("(c) GJR-t standardised\nresiduals $z_t^2$", z ** 2),
     ]
     fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.6), sharey=True)
     band = 1.96 / np.sqrt(len(b))
@@ -215,15 +215,14 @@ def fig_acf(r: Results, outdir: Path, nlags: int = 35) -> None:
         ax.set_xlabel("Lag (hourly bars)")
         ax.set_xticks(range(0, nlags + 1, 7))
     axes[0].set_ylabel("Autocorrelation")
-    fig.text(0.99, -0.04, "Dotted lines: multiples of 7 bars (one trading day). "
-             "Shaded: 95% band for white noise.", ha="right", fontsize=7, color=INK2)
+    fig.tight_layout(w_pad=1.0)
     _save(fig, outdir, "fig2_acf")
 
 
 def fig_hourly_vol(r: Results, outdir: Path) -> None:
     res = r.hourly_fits["Deseasonalised, GJR-t"]
     b = r.bars
-    vol = res.conditional_volatility.values * r.diurnal.reindex(b["slot"]).values
+    vol = res.conditional_volatility.values  # non-periodic component sqrt(h_t)
     x = np.arange(len(b))
     fig, ax = plt.subplots(figsize=(7.2, 2.8))
     ax.plot(x, vol, color=BLUE, linewidth=0.8)
@@ -239,7 +238,8 @@ def fig_hourly_vol(r: Results, outdir: Path) -> None:
         if len(idx):
             ax.axvline(idx[0], color=ORANGE, linewidth=0.8, linestyle="--")
             ax.text(idx[0] + 6, top * 0.97, "Earnings", color=INK2, fontsize=7, va="top")
-    ax.set_ylabel("Hourly volatility (%)")
+    ax.set_ylabel("Deseasonalised hourly\nvolatility (%)")
+    ax.set_ylim(0, top * 1.02)
     ax.set_xlim(0, len(b))
     ax.grid(axis="x", visible=False)
     _save(fig, outdir, "fig3_hourly_vol")
@@ -267,16 +267,17 @@ def fig_var(r: Results, outdir: Path, q: float = 0.05) -> None:
     o = r.oos
     fig, ax = plt.subplots(figsize=(7.2, 3.0))
     ax.bar(o.index, o["r"], color=NEUTRAL, width=0.8, label="Daily return")
-    for m, c in ((BENCHMARK, BLUE), ("HAR-RV", ORANGE)):
+    for m, c, mk, dx in ((BENCHMARK, BLUE, "o", -1.5), ("HAR-RV", ORANGE, "v", 1.5)):
         v = o[f"VaR{q}_{m}"]
         ax.plot(o.index, v, color=c, label=f"{int(q * 100)}% VaR, {m}")
         hit = o["r"] < v
-        ax.plot(o.index[hit], o["r"][hit], "o", color=c, markersize=5,
-                markeredgecolor="white", markeredgewidth=1)
+        ax.plot(o.index[hit] + pd.Timedelta(days=dx), o["r"][hit] - 0.4, mk, color=c,
+                markersize=5.5, markeredgecolor="white", markeredgewidth=0.8,
+                label=f"Violation, {m}")
     ax.axhline(0, color=INK2, linewidth=0.6)
     ax.set_ylabel("Return (%)")
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
-    ax.legend(loc="upper right", ncol=3, bbox_to_anchor=(1, 1.13))
+    ax.legend(loc="upper right", ncol=3, bbox_to_anchor=(1, 1.22))
     _save(fig, outdir, "fig5_var")
 
 
