@@ -157,6 +157,7 @@ def _headline_numbers(r: Results) -> dict:
     acf_x = diagnostics.acf(b["x"] ** 2, 35)
     x2 = b["x"] ** 2
     acf_xw = diagnostics.acf(x2.clip(upper=x2.quantile(0.99)), 35)
+    top = x2[x2 > x2.quantile(0.99)]
     acf_z = diagnostics.acf(r.hourly_fits["Deseasonalised, GJR-t"].std_resid ** 2, 35)
     return {
         "n_hourly": len(b), "n_days": len(rz), "n_daily_long": len(r.r_daily),
@@ -174,6 +175,8 @@ def _headline_numbers(r: Results) -> dict:
         "acf_xw_lag1": float(acf_xw[0]), "acf_xw_lag7": float(acf_xw[6]),
         "acf_xw_lag6": float(acf_xw[5]), "acf_xw_lag8": float(acf_xw[7]),
         "acf_z_maxabs": float(np.abs(acf_z).max()),
+        "n_top_outliers": int(len(top)),
+        "n_top_outliers_apr2025": int((top.index.strftime("%Y-%m") == "2025-04").sum()),
         "hourly_ss_share_firstbar": float((raw_first ** 2).sum() / (b["raw"] ** 2).sum()),
         "corr_r_hourly_vs_official": float(rz["r_cc"].corr(r.r_daily.reindex(rz.index))),
     }
