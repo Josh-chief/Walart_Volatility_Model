@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+
+# LaTeX build files (keep paper/main.pdf)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/build.log
+
+# Run log (regenerated on every run)
+results/run_log.txt

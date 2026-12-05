@@ -1,0 +1,8 @@
+# Versions used to produce the results in the paper (Python 3.13).
+numpy==2.3.2
+pandas==2.3.1
+scipy==1.16.0
+statsmodels==0.14.6
+arch==8.0.0
+matplotlib==3.10.3
+yfinance==1.1.0

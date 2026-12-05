@@ -16,8 +16,8 @@
 \newcommand{\tablenote}[1]{\par\vspace{4pt}\parbox{\linewidth}{\footnotesize #1}}
 \renewcommand{\arraystretch}{1.1}
 
-\title{Intraday Periodicity, Overnight Returns and the Volatility of a Defensive Stock:\\
-Modelling and Forecasting Walmart (WMT) Volatility}
+\title{Intraday Periodicity, Overnight Returns and Volatility Forecasting:\\
+Evidence from Walmart (WMT)}
 \author{Joshua Ngumi\\[2pt]
 \small Master's Program in Data Science and Analytics}
 \date{Working paper, \today}
@@ -129,8 +129,8 @@ predictable jumps in equity volatility \citep{dubinsky2019}.
 
 \subsection{Sources and sample}
 Hourly bars (open, high, low, close) for WMT were obtained from Yahoo Finance for
-10 February 2025 to 9 February 2026, giving \NDays{} trading days and \NHourly{} hourly
-returns. Each regular session has seven bars starting at 09:30, 10:30, \ldots, 15:30
+10 February 2025 to 9 February 2026, covering \NSessions{} trading sessions and giving
+\NHourly{} hourly returns and \NDays{} overnight returns. Each regular session has seven bars starting at 09:30, 10:30, \ldots, 15:30
 New York time; the last bar covers only 30 minutes, and three half-day sessions have three
 bars. Because Yahoo serves hourly data only for the most recent 730 days, the downloaded file
 is archived with the code and all analysis runs from it. Daily split- and dividend-adjusted
@@ -166,11 +166,14 @@ non-normal: excess kurtosis is \KurtRaw{} for conventional hourly returns, \Kurt
 intraday returns and \KurtOvernight{} for overnight returns, which are also negatively
 skewed (\SkewOvernight). Ljung--Box tests on returns do not reject the absence of serial
 correlation in the hourly series (e.g.\ $p=\LBRawP$ for the conventional returns), supporting
-a zero conditional mean. Unit roots are rejected throughout.
+a zero conditional mean. The long daily sample shows weak but statistically significant
+autocorrelation ($p=\LBDailyLongP$); its economic magnitude is small and a zero mean is
+retained for all daily models for comparability with the realised-variance forecasts. Unit
+roots are rejected throughout.
 
 The ARCH-LM statistics are revealing. For conventional hourly returns the statistic is
 \ArchLMRaw; it rises to \ArchLMIntra{} once the overnight gap is removed and to
-\ArchLMDesea{} after deseasonalisation (Section~\ref{sec:periodicity}). Conversely, the 250
+\ArchLMDesea{} after deseasonalisation (Section~\ref{sec:periodicity}). Conversely, the \NDays{}
 daily returns of the sample year show no significant ARCH effect ($p=\ArchLMDailyYearP$),
 although the long daily sample does: a single year of daily data is simply too short to
 detect clustering reliably, which is the motivation for using intraday information.
@@ -191,7 +194,7 @@ Ljung--Box at 10 lags, ARCH-LM at 12 lags, ADF with lag length chosen by AIC.}
 \section{Overnight returns and intraday periodicity}\label{sec:periodicity}
 
 Figure~\ref{fig:diurnal} shows the standard deviation of returns by time of day. Volatility in
-the first hour (\SDFirstSlot\%) is two to three times that of later bars
+the first hour (\SDFirstSlot\%) is up to three times that of later bars
 (\SDMidMin--\SDMidMax\%), and the overnight gap alone (\SDOvernight\%) is comparable to the
 first hour. In the conventional series the first bar combines the two, so its variance is
 \VarRatioFirstBar{} times that of the other bars and, although it is only one bar in seven,
@@ -362,8 +365,8 @@ loss by \QlikeHARGain{} relative to GARCH-$t$ (DM $p=\QlikeHARp$) and log-HAR-RV
 \QlikeLogHARGain{} ($p=\QlikeLogHARp$). They are the only two models in the 90\% MCS.
 Adding asymmetry to the daily GARCH model does not help out of sample (GJR-$t$ vs GARCH-$t$,
 $p=\QlikeGJRp$), and the RiskMetrics EWMA is significantly worse than GARCH-$t$ (loss ratio
-\QlikeEWMArel, $p=\QlikeEWMAp$). Under MSE the ranking is the same but the evidence is
-weaker, as expected for a loss dominated by a few high-variance days: HAR-RV lowers MSE by
+\QlikeEWMArel, $p=\QlikeEWMAp$). Under MSE the two HAR models again have the lowest losses, but the
+evidence is weaker, as expected for a loss dominated by a few high-variance days: HAR-RV lowers MSE by
 \MSEHARGain{} ($p=\MSEHARp$), log-HAR-RV is significantly better than the benchmark
 ($p=\MSELogHARp$), and the MCS cannot exclude any model.
 
@@ -387,8 +390,9 @@ earnings release days in the evaluation period.}
 
 Figure~\ref{fig:forecasts} shows the source of the gain. After a shock, GARCH-$t$ raises its
 forecast in proportion to a single squared return and then decays geometrically, while
-HAR-RV responds to the accumulated intraday evidence and returns more quickly to normal
-levels, which is visible after both earnings releases. The advantage is not an earnings-day
+HAR-RV responds to the accumulated intraday evidence and adjusts more quickly in both
+directions: it falls back faster after both earnings releases and rises earlier during the
+high-volatility spell of January 2026. The advantage is not an earnings-day
 artefact: excluding those days, HAR-RV still reduces QLIKE by \QlikeExEarnHARGain.
 
 \subsection{Value-at-Risk}

@@ -1,0 +1,25 @@
+Running analysis (about a minute: daily models are re-estimated each day)...
+
+Hourly bars: 1744, trading days: 250, out-of-sample days: 132
+
+Hourly models
+                Close-to-close, GARCH-N  ... Deseasonalised, GJR-t
+alpha[1]                      0.033491  ...              0.111814
+gamma[1]                           NaN  ...              -0.02417
+beta[1]                       0.892349  ...              0.862822
+nu                                 NaN  ...               6.34224
+persistence                    0.92584  ...              0.962552
+loglik                    -1453.962826  ...           -1033.89342
+multistart_gap                     0.0  ...                   0.0
+
+[7 rows x 4 columns]
+
+Out-of-sample losses (benchmark GARCH-t)
+             QLIKE  QLIKE rel  QLIKE DM p  QLIKE MCS p
+EWMA        0.707      1.124       0.022        0.021
+GARCH-t     0.629      1.000         NaN        0.031
+GJR-t       0.641      1.020       0.516        0.028
+HAR-RV      0.476      0.758       0.017        1.000
+Log-HAR-RV  0.493      0.785       0.023        0.209
+
+All outputs written to C:\Users\Light House\Desktop\Walart_Volatility_Model\Walart_Volatility_Model\results

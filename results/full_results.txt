@@ -17,7 +17,7 @@ Distribution:                  Normal   AIC:                           2913.93
 Method:            Maximum Likelihood   BIC:                           2930.32
                                         No. Observations:                 1744
 Date:                Sun, Dec 06 2026   Df Residuals:                     1744
-Time:                        01:22:06   Df Model:                            0
+Time:                        01:31:50   Df Model:                            0
                               Volatility Model                              
 ============================================================================
                  coef    std err          t      P>|t|      95.0% Conf. Int.
@@ -41,7 +41,7 @@ Distribution:                  Normal   AIC:                           2184.03
 Method:            Maximum Likelihood   BIC:                           2200.42
                                         No. Observations:                 1744
 Date:                Sun, Dec 06 2026   Df Residuals:                     1744
-Time:                        01:22:06   Df Model:                            0
+Time:                        01:31:50   Df Model:                            0
                               Volatility Model                              
 ============================================================================
                  coef    std err          t      P>|t|      95.0% Conf. Int.
@@ -65,7 +65,7 @@ Distribution:      Standardized Student's t   AIC:                           207
 Method:                  Maximum Likelihood   BIC:                           2098.40
                                               No. Observations:                 1744
 Date:                      Sun, Dec 06 2026   Df Residuals:                     1744
-Time:                              01:22:06   Df Model:                            0
+Time:                              01:31:50   Df Model:                            0
                               Volatility Model                              
 ============================================================================
                  coef    std err          t      P>|t|      95.0% Conf. Int.
@@ -94,7 +94,7 @@ Distribution:      Standardized Student's t   AIC:                           207
 Method:                  Maximum Likelihood   BIC:                           2105.11
                                               No. Observations:                 1744
 Date:                      Sun, Dec 06 2026   Df Residuals:                     1744
-Time:                              01:22:06   Df Model:                            0
+Time:                              01:31:50   Df Model:                            0
                                Volatility Model                              
 =============================================================================
                  coef    std err          t      P>|t|       95.0% Conf. Int.
@@ -249,5 +249,7 @@ HEADLINE NUMBERS
   acf_xw_lag6: 0.1638169309139834
   acf_xw_lag8: 0.18116556720271165
   acf_z_maxabs: 0.030079019862603983
+  n_top_outliers: 18
+  n_top_outliers_apr2025: 9
   hourly_ss_share_firstbar: 0.6072636324404029
   corr_r_hourly_vs_official: 0.999003371092974

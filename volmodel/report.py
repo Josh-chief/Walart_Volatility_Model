@@ -368,6 +368,8 @@ def numbers_tex(r: Results, path: Path) -> None:
         "LRGJRHourly": f2(2 * (H.loc["loglik", hg] - H.loc["loglik", ht])),
         "LRGJRHourlyP": f3(chi2.sf(2 * (H.loc["loglik", hg] - H.loc["loglik", ht]), 1)),
         "NDailyEst": f"{int(Dt.loc['nobs', 'GJR-t']):,}",
+        "NSessions": str(r.bars["date"].nunique()),
+        "LBDailyLongP": f3(D.loc["LB r p", "Daily, 2015-2026"]),
         "SkewOvernight": f2(D.loc["Skewness", "Overnight"]),
         "MeanOvernight": f2(D.loc["Mean", "Overnight"]),
     }
